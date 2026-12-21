@@ -48,6 +48,14 @@ screen DriverChat(driverId Driver.Id)
 - `Map` has no `Filters`; a page query on a map pages by `size` (up to 100: the framework's page) with a "more" button.
 - A list query is at most `.limit(100)`: for more rows, a page query.
 
+## Patterns, page templates, tours and hints
+
+- **A fragment repeated on several screens** is a `pattern` — `pattern ArchiveTabs(active screen, archived screen)` with its lines, used as a line, `ArchiveTabs(Cities, archived: ArchivedCities)`. Write one when three screens repeat the same lines with other bindings; before, write the lines out.
+- **A screen of a usual shape** may start from a page template: `screen Riders = ListPage(Rider.Find, card: RiderPage)` with `slot Columns`, `slot Filters`, `slot RowActions`, `slot Toolbar`; `CardPage(Rider.Card)` with `slot Fields`, `slot Actions`, `slot Below`. A card whose fields are its own gains nothing from `CardPage` — write the `Card` out.
+- Both expand at compile time: `reasonr build --dump-ui` shows the primitives; the places keep their names, so the tests do not change when a screen is rewritten with one. Check that the description is the same before and after.
+- **A tour** of an app for a role's first visit or a new feature: `tour FirstLook(admin) in Office`, `when first visit`, `step Rides at Ride.Board "Open a ride to see its route"`, a `do` step at a command with its `then`. The first role is the one `reasonrd test --driver web --tours` plays it as: give a role that sees every step's node.
+- **A hint** — `@hint("…")` above a layout line or a field — is what the app's help mode says of it: put one on the fields people ask about, not on every line.
+
 ## Places and the web driver
 
 Every node bound to a command or a query is a place (`Office.DriverChat:Driver.Reply`). `reasonrd test --driver web` puts each `when` through a place of the caller's app, and reads `then` through places too: a query no screen of the app shows cannot be checked on `web`. Give the query a place (a list on the actor's screen), or check another query.
@@ -73,6 +81,8 @@ This skill summarizes these pages of the documentation; read them for what it le
 
 - [Apps and screens](https://reasonr.dev/docs/language/apps-and-screens/)
 - [Primitives](https://reasonr.dev/docs/language/primitives/)
+- [Patterns and page templates](https://reasonr.dev/docs/language/patterns-and-templates/)
+- [Tours and hints](https://reasonr.dev/docs/language/tours-and-hints/)
 - [The standard catalog](https://reasonr.dev/docs/language/catalog/)
 - [5.1. An app per audience](https://reasonr.dev/docs/guide/interface/apps/)
 - [5.2. A screen](https://reasonr.dev/docs/guide/interface/screens/)
