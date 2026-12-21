@@ -5,11 +5,11 @@ description: Give a ReasonR project people's sign-in and accounts with the authe
 
 # Sign-in with the authentication module
 
-A project writes no sign-in code. Keycloak answers who a person is; the model answers what they may do (reasonr-access). The module `github.com/tycheg/reasonr-auth` ties them, and most of it is generated from the model.
+A project writes no sign-in code. Keycloak answers who a person is; the model answers what they may do (reasonr-access). The module `github.com/reasonr-lang/reasonr-auth` ties them, and most of it is generated from the model.
 
 ## In the model
 
-1. `reasonr.yaml`: `requires: { github.com/tycheg/reasonr-auth: vX.Y.Z }` (in development `replace` with a checkout).
+1. `reasonr.yaml`: `requires: { github.com/reasonr-lang/reasonr-auth: vX.Y.Z }` (in development `replace` with a checkout).
 2. In each bounded context whose actors are people, an ACL line: `acl Auth` / `actor Rider = Auth.User`. The person's id is the token's `sub` in every context.
 3. Apps admit the identity actor and the domain actor: `app(Auth.User, Riders.Rider) Rider`. Static roles go in parentheses too: `app(Auth.User, Organization.Employee, admin) Office`.
 4. `Auth.User` keeps the profile from the token. The engine calls `SignedIn(profile)` after each sign-in; react to `Auth.User.registered` in your context's ACL to make your own actor of a new person.

@@ -15,7 +15,7 @@ jobs:
           path: skills
       - uses: actions/checkout@v7
         with:
-          repository: tycheg/reasonr-docs
+          repository: reasonr-lang/reasonr-docs
           path: docs
       - uses: actions/setup-go@v7
         with:

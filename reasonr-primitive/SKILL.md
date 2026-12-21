@@ -59,7 +59,7 @@ export default function PushToken({ value, onChange, error, rr }: PushTokenProps
 Vitest with Testing Library, as the package's other primitives:
 
 - every implementation has its `<Primitive>.test.tsx` next to it (`npm test` names the ones without);
-- it is the platform's primitive: `expect(std.X).toBeUndefined(); expect({ ...std, ...own }.X).toBe(X)` (a context's own by full name: `own["Payments.CardForm"]`); the helpers of `@tycheg/reasonr-vite/testing` give the props the runtime would pass;
+- it is the platform's primitive: `expect(std.X).toBeUndefined(); expect({ ...std, ...own }.X).toBe(X)` (a context's own by full name: `own["Payments.CardForm"]`); the helpers of `@reasonr/vite/testing` give the props the runtime would pass;
 - what it gives (`onChange` with the value) and shows, with a fake of what it touches;
 - the degraded paths: no microphone, no push key, no network.
 
