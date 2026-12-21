@@ -98,3 +98,10 @@ The package registers itself in `init`, so a binary links it by importing it. Th
 - E1260 — a native call in an event body.
 - Natives are pure functions: no access lists, no effects, no reading records. A computation over records stays a query.
 - Events keep a native call's result, so a new version of a function changes only new commands and searches, not history: version the module and say what changed.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Native modules](https://reasonr.dev/docs/language/native-modules/)
+- [Modules](https://reasonr.dev/docs/language/modules/)

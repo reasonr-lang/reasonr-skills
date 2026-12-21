@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main, "release-*-rc.*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: skills
+      - uses: actions/checkout@v7
+        with:
+          repository: tycheg/reasonr-docs
+          path: docs
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.4"
+      - name: every link to the documentation's portal reaches a page and its heading
+        run: make -C docs skills SKILLS=$GITHUB_WORKSPACE/skills

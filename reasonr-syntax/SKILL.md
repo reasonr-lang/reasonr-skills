@@ -31,3 +31,12 @@ ReasonR reads as prose about the business: declarations say what things are, com
 ## Formatting
 
 `reasonr fmt -w src` before each commit; `reasonr check` with no warnings: W1001 (unused), W1240 (no index covers a search), W1302 (a screen no app reaches), W1303 (a missing translation) are each fixed, not ignored.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Syntax](https://reasonr.dev/docs/language/syntax/)
+- [ReasonR in brief](https://reasonr.dev/docs/language/cheatsheet/)
+- [The specification, §6. Lexis and syntax](https://reasonr.dev/docs/specification/rfc/lexis-and-syntax/)
+- [The compiler](https://reasonr.dev/docs/tools/compiler/)

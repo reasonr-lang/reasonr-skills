@@ -66,3 +66,15 @@ Every node bound to a command or a query is a place (`Office.DriverChat:Driver.R
 - A label for each field whose name reads badly in words (`funded(label: "May work")`).
 - `visible:` hides actions that do not apply (a command's `@when` state, a flag of the row).
 - Look at the demo data in the apps: a list cut at 100 rows, a map of a few units, an empty board show what the screens hide.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Apps and screens](https://reasonr.dev/docs/language/apps-and-screens/)
+- [Primitives](https://reasonr.dev/docs/language/primitives/)
+- [The standard catalog](https://reasonr.dev/docs/language/catalog/)
+- [5.1. An app per audience](https://reasonr.dev/docs/guide/interface/apps/)
+- [5.2. A screen](https://reasonr.dev/docs/guide/interface/screens/)
+- [5.3. Words on the screen](https://reasonr.dev/docs/guide/interface/texts/)
+- [The specification, §22. Interface (UI)](https://reasonr.dev/docs/specification/rfc/interface-ui/)

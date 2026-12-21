@@ -18,6 +18,8 @@ Agent skills for writing a model in ReasonR and for porting a legacy system to i
 | [reasonr-signin](reasonr-signin/SKILL.md) | People's sign-in and accounts with the authentication module and Keycloak: the module and ACL lines, oidc and the engine's session, the realm from the model, phone sign-in on the app's screens, invitations, the sign-in portal, Keycloak locally and in Kubernetes | v0 |
 | [reasonr-integration](reasonr-integration/SKILL.md) | Integration services: the engine's contract, requests answered with commands, idempotency, errors against faults, webhooks (Stripe), fakes like the real system, tests on stubs, mocks and test accounts | v0 |
 
+Each skill ends with the pages of the documentation it summarizes, on the portal (https://reasonr.dev/docs/); `make skills` of `reasonr-docs` checks that every such link reaches a page and its heading, and this repository's CI runs it.
+
 A skill is checked the way its user would use it: a fresh agent session with the skill alone builds a small model (a pizza delivery, a clinic queue) and passes `reasonr check` and its tests.
 
 The skills follow the framework's version: v0 is written for the compiler and the engine after v0.3.

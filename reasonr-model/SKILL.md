@@ -119,3 +119,20 @@ See [references/idioms.md](references/idioms.md):
 - `reasonr fmt --check src`, `reasonr check` with no warnings (W1011 included: every public method an agent may call has `@mcp`).
 - `reasonrd test --driver memory,api,web --coverage model,transitions,ui src`: all green, nothing uncovered.
 - Texts for every error and enum value in `texts.en.rr`.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [2. The language](https://reasonr.dev/docs/language/)
+- [Aggregates and actors](https://reasonr.dev/docs/language/aggregates/)
+- [Commands](https://reasonr.dev/docs/language/commands/)
+- [Events](https://reasonr.dev/docs/language/events/)
+- [Errors and notifications](https://reasonr.dev/docs/language/errors-and-notifications/)
+- [Queries](https://reasonr.dev/docs/language/queries/)
+- [prepare](https://reasonr.dev/docs/language/prepare/)
+- [ReasonR in brief](https://reasonr.dev/docs/language/cheatsheet/)
+- [8. The guide for product engineers](https://reasonr.dev/docs/guide/)
+- [1.3. Changing data: commands and events](https://reasonr.dev/docs/guide/one-thing/commands-and-events/)
+- [2.5. Where a rule lives](https://reasonr.dev/docs/guide/many-things/where-a-rule-lives/)
+- [RFC-0001: ReasonR — a business logic language](https://reasonr.dev/docs/specification/rfc/)

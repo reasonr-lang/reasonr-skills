@@ -66,3 +66,11 @@ The app's `SignIn` screen asks the number and calls `signIn(number)`. Keycloak b
 - With Keycloak: `docker compose -f env/compose.yaml up -d` in the module (Keycloak at :8180, Mailpit at :8025), `reasonr-auth apply` with `--internal http://host.docker.internal:<port>`, `reasonrd dev --config <with oidc and session> --integrations Identity=http://localhost:8097`, `reasonr-auth serve --test-auth`. In test mode the portal also offers "Sign in with an account".
 - After restarting `reasonrd dev` in memory, the demo's ids change: delete the realm and apply and seed again.
 - Kubernetes: `kubectl apply -k env/k8s` gives Keycloak and Mailpit as plain non-root Deployments. Each test makes its tenant's realm through the Admin API, so one Keycloak serves every worker. Nothing starts containers by itself.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Authentication](https://reasonr.dev/docs/modules/authentication/)
+- [Sign-in](https://reasonr.dev/docs/engine/sign-in/)
+- [Access](https://reasonr.dev/docs/language/access/)

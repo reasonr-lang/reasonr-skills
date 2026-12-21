@@ -95,3 +95,15 @@ reasonrd perf capacity --rate 40/s --duration 15s --config engine.pg.yaml src
 ## Extensions
 
 Base tests run for every extension (`ok src [lonestar] tests: 776`); an extension adds its own under `extensions/<name>/`. A test an extension breaks on purpose is excluded with a reason in the extension.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Tests](https://reasonr.dev/docs/language/tests/)
+- [Demos and load tests](https://reasonr.dev/docs/language/demos-and-load-tests/)
+- [Testing in CI](https://reasonr.dev/docs/tools/testing/)
+- [8.1. Tests at every level, and what they miss](https://reasonr.dev/docs/guide/quality/test-levels/)
+- [8.2. Two people at once](https://reasonr.dev/docs/guide/quality/races/)
+- [5.5. Testing through the screens](https://reasonr.dev/docs/guide/interface/testing-screens/)
+- [The specification, §27. Acceptance tests](https://reasonr.dev/docs/specification/rfc/acceptance-tests/)
