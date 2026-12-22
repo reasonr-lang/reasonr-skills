@@ -12,7 +12,7 @@ A native module is a ReasonR module whose functions have Go bodies. The model de
 ```yaml
 # reasonr.yaml
 requires:
-  github.com/tycheg/pilot-geo: v0.7.11     # the pilot's Earth and H3
+  github.com/reasonr-lang/pilot-geo: v0.7.11     # the pilot's Earth and H3
 ```
 
 ```rr
@@ -62,7 +62,7 @@ native Geo
 ```go
 package native
 
-import reasonr "github.com/tycheg/reasonr-compiler"
+import reasonr "github.com/reasonr-lang/reasonr-compiler"
 
 func init() {
 	reasonr.RegisterNativeType("Geo.Hash", valid) // the canonical string check
@@ -82,7 +82,7 @@ func init() {
 The package registers itself in `init`, so a binary links it by importing it. The standard `reasonrd` links no native module:
 
 - a distribution lists it among the manifest's `plugins` (`github.com/you/reasonr-geo/native v0.1.0`) and regenerates `main.go`;
-- the project's platform image lists it in its manifest (the pilot's `fareline-engine` links `github.com/tycheg/pilot-geo/native`), and the project builds a `reasonrd` with it for its checks (`reasonr-build -f reasonrd.yaml`);
+- the project's platform image lists it in its manifest (the pilot's `fareline-engine` links `github.com/reasonr-lang/pilot-geo/native`), and the project builds a `reasonrd` with it for its checks (`reasonr-build -f reasonrd.yaml`);
 - or `reasonr-build -f plugin.yaml --host reasonrd -o x.so` builds it as a binary plugin that `reasonrd --plugin x.so` loads.
 
 `reasonrd` refuses to start a model whose declared natives are not linked; `reasonr check` needs only the declarations. A package over cgo (h3-go) needs cgo and a C compiler wherever the engine is built.
@@ -98,3 +98,10 @@ The package registers itself in `init`, so a binary links it by importing it. Th
 - E1260 — a native call in an event body.
 - Natives are pure functions: no access lists, no effects, no reading records. A computation over records stays a query.
 - Events keep a native call's result, so a new version of a function changes only new commands and searches, not history: version the module and say what changed.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Native modules](https://reasonr.dev/docs/language/native-modules/)
+- [Modules](https://reasonr.dev/docs/language/modules/)

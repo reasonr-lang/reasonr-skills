@@ -121,3 +121,12 @@ A payment over an external system is a machine whose moves are the system's answ
 - Don't keep `schedule` timer ids for what a `timeout` expresses; use `schedule` only for timers not tied to a state.
 - The move a command makes is checked from where it started to where it ends: `release()` that frees a unit and, its balance gone below the limit meanwhile, sends it off duty is `onJob → offline` — the map must allow it (`onJob: [available, offline]`).
 - A flag another context sets (`unfunded`) does not move the machine by itself: each command that would enter a state the flag forbids checks it (`GoAvailable` answers `lowBalance`, `release` goes off duty instead of free).
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [State machines](https://reasonr.dev/docs/language/state-machines/)
+- [3.1. Later: timers](https://reasonr.dev/docs/guide/time/timers/)
+- [3.2. The life of a visit: state machines](https://reasonr.dev/docs/guide/time/state-machines/)
+- [Tests](https://reasonr.dev/docs/language/tests/)

@@ -65,3 +65,14 @@ When the framework lacks something, do not work around it in the model: write do
 - The inventory rows of the stage are marked with their target names.
 - Every public command and query of the stage has tests on `memory`, `api` and `web`; `--coverage model,transitions,ui` lists nothing.
 - The deviations from the plan and the framework gaps are written down with what was done about them.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [B. From the analyst's artifacts](https://reasonr.dev/docs/guide/appendix/b-from-analyst-artifacts/)
+- [Bounded contexts and ACLs](https://reasonr.dev/docs/language/contexts-and-acl/)
+- [External systems](https://reasonr.dev/docs/language/external-systems/)
+- [7.1. Billing apart from the clinic](https://reasonr.dev/docs/guide/growing/bounded-contexts/)
+- [7.5. Changing a model in production](https://reasonr.dev/docs/guide/growing/changing-production/)
+- [State machines](https://reasonr.dev/docs/language/state-machines/)

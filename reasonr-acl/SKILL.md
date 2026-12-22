@@ -90,3 +90,12 @@ A reaction's error cancels the source command: the owner of an invariant enforce
 ## Tests
 
 A reaction is tested through both sides: the source's command in `given` or `when`, the receiver's query in `then` (`Driver.Details(...).matches(baseName: "North Lamar")` after `[b1].Open(...)` in Organization). A copy's archived flag is tested by archiving the source.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Bounded contexts and ACLs](https://reasonr.dev/docs/language/contexts-and-acl/)
+- [7.1. Billing apart from the clinic](https://reasonr.dev/docs/guide/growing/bounded-contexts/)
+- [Projections](https://reasonr.dev/docs/language/projections/)
+- [The specification, §21. Multitenancy and extensions](https://reasonr.dev/docs/specification/rfc/multitenancy-and-extensions/)

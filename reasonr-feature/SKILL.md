@@ -40,3 +40,13 @@ GOWORK=… REASONR_TEST_POSTGRES=postgres://… go test ./integration/postgres/ 
 - A check that silently drops a construct (returns nil without a diagnostic) becomes a panic later: report a code.
 - The memory store skips encodings the others do (identifiers through the codec): conformance tests are the place for store behavior.
 - Releases are tags and npm versions: each needs the owner's go-ahead.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [3. A feature from the requirement to production](https://reasonr.dev/docs/guide/how-we-work/feature-lifecycle/)
+- [6. A platform change](https://reasonr.dev/docs/guide/how-we-work/platform-change/)
+- [Framework flags](https://reasonr.dev/docs/engine/framework-flags/)
+- [Diagnostics](https://reasonr.dev/docs/specification/diagnostics/)
+- [Plugins and distributions](https://reasonr.dev/docs/engine/plugins/)

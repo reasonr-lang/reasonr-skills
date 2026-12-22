@@ -88,3 +88,13 @@ test "A role by base sees the drivers of its bases"
 - Forgetting the "all" scope makes every existing role blind when the first scope of a type appears.
 - A scope's filter on an optional field (`base Base.Id?`) hides the records without one from every scoped caller: decide whether "no base" is a base anyone sees.
 - A scope body may not search (E1250): read the employee by id, then the roles by id.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Access](https://reasonr.dev/docs/language/access/)
+- [4.1. Who may do what: roles and actors](https://reasonr.dev/docs/guide/people/roles-and-actors/)
+- [4.2. Who sees what: scopes](https://reasonr.dev/docs/guide/people/scopes/)
+- [4.3. Roles set by the administrator](https://reasonr.dev/docs/guide/people/configurable-roles/)
+- [The specification, §19. Access: roles and actors](https://reasonr.dev/docs/specification/rfc/access-roles-and-actors/)

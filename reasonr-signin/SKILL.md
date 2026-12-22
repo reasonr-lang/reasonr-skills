@@ -5,11 +5,11 @@ description: Give a ReasonR project people's sign-in and accounts with the authe
 
 # Sign-in with the authentication module
 
-A project writes no sign-in code. Keycloak answers who a person is; the model answers what they may do (reasonr-access). The module `github.com/tycheg/reasonr-auth` ties them, and most of it is generated from the model.
+A project writes no sign-in code. Keycloak answers who a person is; the model answers what they may do (reasonr-access). The module `github.com/reasonr-lang/reasonr-auth` ties them, and most of it is generated from the model.
 
 ## In the model
 
-1. `reasonr.yaml`: `requires: { github.com/tycheg/reasonr-auth: vX.Y.Z }` (in development `replace` with a checkout).
+1. `reasonr.yaml`: `requires: { github.com/reasonr-lang/reasonr-auth: vX.Y.Z }` (in development `replace` with a checkout).
 2. In each bounded context whose actors are people, an ACL line: `acl Auth` / `actor Rider = Auth.User`. The person's id is the token's `sub` in every context.
 3. Apps admit the identity actor and the domain actor: `app(Auth.User, Riders.Rider) Rider`. Static roles go in parentheses too: `app(Auth.User, Organization.Employee, admin) Office`.
 4. `Auth.User` keeps the profile from the token. The engine calls `SignedIn(profile)` after each sign-in; react to `Auth.User.registered` in your context's ACL to make your own actor of a new person.
@@ -66,3 +66,11 @@ The app's `SignIn` screen asks the number and calls `signIn(number)`. Keycloak b
 - With Keycloak: `docker compose -f env/compose.yaml up -d` in the module (Keycloak at :8180, Mailpit at :8025), `reasonr-auth apply` with `--internal http://host.docker.internal:<port>`, `reasonrd dev --config <with oidc and session> --integrations Identity=http://localhost:8097`, `reasonr-auth serve --test-auth`. In test mode the portal also offers "Sign in with an account".
 - After restarting `reasonrd dev` in memory, the demo's ids change: delete the realm and apply and seed again.
 - Kubernetes: `kubectl apply -k env/k8s` gives Keycloak and Mailpit as plain non-root Deployments. Each test makes its tenant's realm through the Admin API, so one Keycloak serves every worker. Nothing starts containers by itself.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Authentication](https://reasonr.dev/docs/modules/authentication/)
+- [Sign-in](https://reasonr.dev/docs/engine/sign-in/)
+- [Access](https://reasonr.dev/docs/language/access/)

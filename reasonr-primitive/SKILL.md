@@ -59,7 +59,7 @@ export default function PushToken({ value, onChange, error, rr }: PushTokenProps
 Vitest with Testing Library, as the package's other primitives:
 
 - every implementation has its `<Primitive>.test.tsx` next to it (`npm test` names the ones without);
-- it is the platform's primitive: `expect(std.X).toBeUndefined(); expect({ ...std, ...own }.X).toBe(X)` (a context's own by full name: `own["Payments.CardForm"]`); the helpers of `@tycheg/reasonr-vite/testing` give the props the runtime would pass;
+- it is the platform's primitive: `expect(std.X).toBeUndefined(); expect({ ...std, ...own }.X).toBe(X)` (a context's own by full name: `own["Payments.CardForm"]`); the helpers of `@reasonr/vite/testing` give the props the runtime would pass;
 - what it gives (`onChange` with the value) and shows, with a fake of what it touches;
 - the degraded paths: no microphone, no push key, no network.
 
@@ -71,3 +71,13 @@ Then `npm run typecheck`, `npm test`, `npm run build`, and the model's web tests
 - A browser asks for permissions (microphone, notifications) once; answer the "denied" path in the UI, not with an exception.
 - A primitive does not call the API: it gives values to its form or shows the data it is bound to; actions are the layout's.
 - The primitive's texts are the platform's: keep them short and plain; the model's texts label the fields around it.
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Primitives](https://reasonr.dev/docs/language/primitives/)
+- [5.4. When the block you need does not exist](https://reasonr.dev/docs/guide/interface/ordering-a-primitive/)
+- [The web](https://reasonr.dev/docs/modules/web/)
+- [The apps for phones](https://reasonr.dev/docs/modules/mobile/)
+- [4. A new interface element](https://reasonr.dev/docs/guide/how-we-work/new-ui-element/)

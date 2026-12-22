@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main, "release-*-rc.*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: skills
+      - uses: actions/checkout@v7
+        with:
+          repository: reasonr-lang/reasonr-docs
+          path: docs
+          # A candidate's branch release-X.Y.Z-rc.N checks against the
+          # documentation's branch of the same candidate.
+          ref: ${{ startsWith(github.ref_name, 'release-') && github.ref_name || '' }}
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.4"
+      - name: every link to the documentation's portal reaches a page and its heading
+        run: make -C docs skills SKILLS=$GITHUB_WORKSPACE/skills

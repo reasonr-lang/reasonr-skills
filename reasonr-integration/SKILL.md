@@ -88,3 +88,13 @@ A demo tenant cannot set fakes up: the demo answers as the system (`.as(stripe)`
 3. The model on `reasonrd dev --integrations` with the service: a user's path through the app API (`/app/{App}/{Context.Screen}/{Type.Command}` with `Test actor=Auth.User:<id>`), polling the screen until the answer lands.
 4. The same path against the system's mock (stripe-mock checks requests against Stripe's specification but answers fixed objects: run the service in a mode that takes a 200 as the outcome asked for) and, with a key, the system's test account.
 5. A system that decides (the robot): its choices on stubs of the engine's queries and of the backend, and the model's demo (`reasonrd demo load "<scenario>" --tenant default --url <dev>`) driven by the test as its users until the outcome (every ride of the day completed).
+
+## Documentation
+
+This skill summarizes these pages of the documentation; read them for what it leaves out.
+
+- [Integrations](https://reasonr.dev/docs/engine/integrations/)
+- [External systems](https://reasonr.dev/docs/language/external-systems/)
+- [6.2. Other systems](https://reasonr.dev/docs/guide/outside/external-systems/)
+- [6.3. Testing without the real system: fakes](https://reasonr.dev/docs/guide/outside/fakes/)
+- [5. An integration](https://reasonr.dev/docs/guide/how-we-work/integration/)
