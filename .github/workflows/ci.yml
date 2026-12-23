@@ -17,6 +17,9 @@ jobs:
         with:
           repository: reasonr-lang/reasonr-docs
           path: docs
+          # A candidate's branch release-X.Y.Z-rc.N checks against the
+          # documentation's branch of the same candidate.
+          ref: ${{ startsWith(github.ref_name, 'release-') && github.ref_name || '' }}
       - uses: actions/setup-go@v7
         with:
           go-version: "1.27.4"
