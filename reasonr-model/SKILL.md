@@ -16,6 +16,20 @@ A ReasonR model is the business logic only: the engine stores, scales, serves th
 
 Check the whole project, never one context: an ACL needs both sides (E1414 otherwise).
 
+## Read and change the model by its names
+
+Never search or edit `*.rr` by text (`grep`, `sed`, a script): the compiler knows each name, text search does not — it misses a field read through a row or a named argument, and finds another type's member of the same name. Before an edit:
+
+- `reasonr map` — the contexts, aggregates, ACLs and apps; `reasonr map --surface C` — a context's public surface; `reasonr map --find "…"` — a thing by its meaning, with file and line.
+- `reasonr show Context.Type.member` — the declaration's text with line numbers, instead of opening the file; `--refs` adds its uses.
+- `reasonr refs Context.Type.field` — every use, with the declaration it stands in and its part (model, ui, test, fake, demo): what a change of it touches. A parameter is `Context.Type.method.param`, a place `file.rr:line:col`.
+- `reasonr explain Context.Type.Command` — access, checks, actions, callers, UI places; `reasonr states Type`, `reasonr graph --entity Type` — its life cycle and its reactions.
+- `reasonr rename -w Context.Type.name newName` — a rename with all its uses and the titles' `{placeholders}`; it refuses one that would leave errors. A parameter that clashes with a field (E0103) is renamed this way, not by hand.
+
+A field and a member of one type never share a name (W1306): their texts share one key, so a translation of one is read for the other — name the event for what happened (`turnedOn`, not `enabled` beside the field `enabled`).
+
+`reasonr mcp --dev` serves the same as MCP tools (`model_map`, `context_surface`, `find`, `refs`, `show`, `rename`, `explain`, `callers`, `tests_of`). Edit the text itself with the editor's tools; the Go and TypeScript code that names the model is not renamed, its builds find it.
+
 ## Shape of a bounded context
 
 ```
