@@ -12,7 +12,7 @@ A native module is a ReasonR module whose functions have Go bodies. The model de
 ```yaml
 # reasonr.yaml
 requires:
-  github.com/reasonr-lang/pilot-geo: v0.8.0     # the pilot's Earth and H3
+  github.com/reasonr-lang/pilot-geo: v0.8.1     # the pilot's Earth and H3
 ```
 
 ```rr
