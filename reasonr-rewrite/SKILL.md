@@ -47,6 +47,33 @@ Split a god aggregate: one command that changes five entities becomes a command 
 
 See [references/foreign-reads.md](references/foreign-reads.md) for choosing among the four ways a foreign read goes.
 
+## 3a. A Python source: FastAPI, Pydantic, SQLAlchemy
+
+- **The inventory by the AST, not by grep**: Python's `ast` module lists every route (a function with a `@router.get/post/put/patch/delete` decorator: method, path, name, docstring) and every table (`__tablename__` of the models). A regular expression misses decorators that span lines.
+- **Where each layer goes**: routers → public commands and queries; Pydantic schemas → values (requests become parameters, responses rows and cards); services → the commands' checks and events; repositories, sessions, the unit of work, Alembic → the engine (drop them); Celery, background jobs, outboxes, schedules → `external` requests and timers; FastAPI dependencies that check permissions → access lists and roles; `Depends(current_user)` → the actor.
+- **What the code does not say**: read the docstrings and the error messages — they are the errors' titles; read the tests for the cases nobody else wrote down.
+- **Content the code reads** (prompts, built-in skills, templates, catalogs in JSON or Markdown) is part of the behaviour: port it as the demo's data or as reference data, or list it as missing.
+- **Translations**: the source's own message catalogs (`messages/*.json`) translate the texts it shares with the model — take them by matching the English strings (`reasonr texts export` → fill → `reasonr texts import`) before translating anything by hand.
+
+## 3b. An LLM's agent loop as a machine
+
+The loop of an agent framework (Pydantic AI, LangChain) is a state machine of a `Run` aggregate, not code that waits:
+
+- **States**: thinking (a model call in flight) → calling (tool calls in flight) → awaiting approval → thinking …, ending completed, failed, cancelled, stopped (the step limit), over budget.
+- **The model call** is an external request (`Llm.complete`) whose answer is a public command of the system's role: `StepCompleted(text, asked, input, output)` or `StepFailed(reason, retryAfter)`; a timer is its timeout, `retryAfter` a timer for the retry. The tokens stream to the person through a stream (`stream output(key Run.Id)`), not through the model.
+- **Each step** is one unit of work: charge its cost to the budget, count the steps, check the limit, then ask the tools.
+- **Tools** are external requests too (`Tools.call`), each answered by `ToolReturned`; which calls run at once and which wait for a person's `Approve` is the model's policy (the agent's specification), as are the approvals' timeouts.
+- **Side tasks** that ask a model once (a title, a grade, a summary) are one-shot requests with their own answer command, not runs.
+- **The context** of a run (knowledge passages, skills, memory) is read in `prepare` of the command that starts it, from ACL queries, and kept in its event.
+
+## 3c. Measure parity, not the plan
+
+The plan's rows done is not the source ported. Before calling a rewrite done, measure it against the source's whole surface and write the gaps down ([references/parity.md](references/parity.md)):
+
+- the size counted fairly: code lines without blanks and comments on both sides (`cloc`), logic against logic, with migrations, vendored code, content, translations and tests apart;
+- the API: every route of the source against the model's public surface (`reasonr map --surface`), judged on a random sample checked by hand — matching names automatically is right only about four times in ten;
+- the lists that count behaviour: the agent's capabilities, the workflow's node kinds, the channels, the pages, the content, the languages.
+
 ## 4. Stages
 
 Each stage is a vertical slice: the model, its tests on `memory`, `api` and `web`, the screens, the integrations, the framework features it needs (released first) and the skills' lessons. Start with the reference data and the organization (no external systems), then the core flow by hand, then automation.
