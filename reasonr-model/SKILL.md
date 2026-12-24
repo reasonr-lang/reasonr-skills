@@ -26,6 +26,8 @@ Never search or edit `*.rr` by text (`grep`, `sed`, a script): the compiler know
 - `reasonr explain Context.Type.Command` — access, checks, actions, callers, UI places; `reasonr states Type`, `reasonr graph --entity Type` — its life cycle and its reactions.
 - `reasonr rename -w Context.Type.name newName` — a rename with all its uses and the titles' `{placeholders}`; it refuses one that would leave errors. A parameter that clashes with a field (E0103) is renamed this way, not by hand.
 
+A field and a member of one type never share a name (W1306): their texts share one key, so a translation of one is read for the other — name the event for what happened (`turnedOn`, not `enabled` beside the field `enabled`).
+
 `reasonr mcp --dev` serves the same as MCP tools (`model_map`, `context_surface`, `find`, `refs`, `show`, `rename`, `explain`, `callers`, `tests_of`). Edit the text itself with the editor's tools; the Go and TypeScript code that names the model is not renamed, its builds find it.
 
 ## Shape of a bounded context
